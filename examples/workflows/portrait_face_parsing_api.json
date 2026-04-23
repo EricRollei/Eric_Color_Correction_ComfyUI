@@ -1,0 +1,123 @@
+{
+  "1": {
+    "inputs": {
+      "image": "portrait_input.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Portrait"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": ["1", 0],
+      "include_neck": true,
+      "include_ears": true,
+      "feathering": 5
+    },
+    "class_type": "FaceParsingSkinMask",
+    "_meta": {
+      "title": "Face Parsing Skin Mask"
+    }
+  },
+  "3": {
+    "inputs": {
+      "image": ["1", 0],
+      "scope_size": 512,
+      "show_skin_line": true,
+      "show_centroid": true,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "ColorCorrectionAnalyzer",
+    "_meta": {
+      "title": "Analyzer Before"
+    }
+  },
+  "4": {
+    "inputs": {
+      "images": ["3", 0]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Scope Before"
+    }
+  },
+  "5": {
+    "inputs": {
+      "image": ["1", 0],
+      "method": "skin_guided",
+      "strength": 1.0,
+      "white_patch_percentile": 99.0,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "ColorCastRemover",
+    "_meta": {
+      "title": "Color Cast Remover"
+    }
+  },
+  "6": {
+    "inputs": {
+      "image": ["5", 0],
+      "hue_strength": 1.0,
+      "sat_adjust": 1.0,
+      "detection_mode": "combined",
+      "skin_threshold": 0.1,
+      "feather": 8.0,
+      "apply_globally": false,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "SkinToneCorrector",
+    "_meta": {
+      "title": "Skin Tone Corrector"
+    }
+  },
+  "7": {
+    "inputs": {
+      "image": ["6", 0],
+      "mode": "target_ire",
+      "detection_mode": "combined",
+      "target_ire": 70.0,
+      "manual_offset": 0.0,
+      "strength": 0.5,
+      "skin_threshold": 0.1,
+      "feather": 8.0,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "SkinLuminanceAdjust",
+    "_meta": {
+      "title": "Skin Luminance Adjust"
+    }
+  },
+  "8": {
+    "inputs": {
+      "image": ["7", 0],
+      "scope_size": 512,
+      "show_skin_line": true,
+      "show_centroid": true,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "ColorCorrectionAnalyzer",
+    "_meta": {
+      "title": "Analyzer After"
+    }
+  },
+  "9": {
+    "inputs": {
+      "images": ["8", 0]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Scope After"
+    }
+  },
+  "10": {
+    "inputs": {
+      "images": ["7", 0],
+      "filename_prefix": "EricColorCorrection/portrait_face_parsing"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Corrected Portrait"
+    }
+  }
+}

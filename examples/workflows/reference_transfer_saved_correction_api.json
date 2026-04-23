@@ -1,0 +1,84 @@
+{
+  "1": {
+    "inputs": {
+      "image": "reference_portrait.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Reference Portrait"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": "target_portrait.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Target Portrait"
+    }
+  },
+  "3": {
+    "inputs": {
+      "image": ["1", 0],
+      "exclude_eyes": true,
+      "exclude_lips": true,
+      "exclude_eyebrows": true,
+      "person_segmentation": true,
+      "feathering": 5
+    },
+    "class_type": "MediaPipeSkinMask",
+    "_meta": {
+      "title": "Reference Skin Mask"
+    }
+  },
+  "4": {
+    "inputs": {
+      "image": ["1", 0],
+      "method": "skin_guided",
+      "strength": 1.0,
+      "white_patch_percentile": 99.0,
+      "skin_mask": ["3", 0]
+    },
+    "class_type": "ColorCastRemover",
+    "_meta": {
+      "title": "Reference White Balance"
+    }
+  },
+  "5": {
+    "inputs": {
+      "image": ["4", 0],
+      "hue_strength": 1.0,
+      "sat_adjust": 1.0,
+      "detection_mode": "combined",
+      "skin_threshold": 0.1,
+      "feather": 8.0,
+      "apply_globally": false,
+      "skin_mask": ["3", 0]
+    },
+    "class_type": "SkinToneCorrector",
+    "_meta": {
+      "title": "Reference Skin Tone Correction"
+    }
+  },
+  "6": {
+    "inputs": {
+      "image": ["2", 0],
+      "wb_correction_matrix": ["4", 1],
+      "skin_correction_params": ["5", 2]
+    },
+    "class_type": "ApplySavedCorrection",
+    "_meta": {
+      "title": "Apply Saved Correction to Target"
+    }
+  },
+  "7": {
+    "inputs": {
+      "images": ["6", 0],
+      "filename_prefix": "EricColorCorrection/reference_transfer"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Target Result"
+    }
+  }
+}

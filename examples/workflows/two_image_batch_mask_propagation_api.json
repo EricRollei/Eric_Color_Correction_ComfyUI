@@ -1,0 +1,108 @@
+{
+  "1": {
+    "inputs": {
+      "image": "shot_a.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Shot A"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": "shot_b.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Shot B"
+    }
+  },
+  "3": {
+    "inputs": {
+      "image1": ["1", 0],
+      "image2": ["2", 0]
+    },
+    "class_type": "ImageBatch",
+    "_meta": {
+      "title": "Batch Images"
+    }
+  },
+  "4": {
+    "inputs": {
+      "image": ["1", 0],
+      "include_neck": true,
+      "include_ears": true,
+      "feathering": 5
+    },
+    "class_type": "FaceParsingSkinMask",
+    "_meta": {
+      "title": "Reference Mask from Shot A"
+    }
+  },
+  "5": {
+    "inputs": {
+      "mask": ["4", 0],
+      "image_batch": ["3", 0]
+    },
+    "class_type": "MaskBatchPropagate",
+    "_meta": {
+      "title": "Propagate Mask Across Batch"
+    }
+  },
+  "6": {
+    "inputs": {
+      "image": ["3", 0],
+      "method": "skin_guided",
+      "strength": 1.0,
+      "white_patch_percentile": 99.0,
+      "skin_mask": ["5", 0]
+    },
+    "class_type": "ColorCastRemover",
+    "_meta": {
+      "title": "Batch White Balance Correction"
+    }
+  },
+  "7": {
+    "inputs": {
+      "image": ["6", 0],
+      "hue_strength": 1.0,
+      "sat_adjust": 1.0,
+      "detection_mode": "combined",
+      "skin_threshold": 0.1,
+      "feather": 8.0,
+      "apply_globally": false,
+      "skin_mask": ["5", 0]
+    },
+    "class_type": "SkinToneCorrector",
+    "_meta": {
+      "title": "Batch Skin Tone Corrector"
+    }
+  },
+  "8": {
+    "inputs": {
+      "image": ["7", 0],
+      "mode": "target_ire",
+      "detection_mode": "combined",
+      "target_ire": 70.0,
+      "manual_offset": 0.0,
+      "strength": 0.5,
+      "skin_threshold": 0.1,
+      "feather": 8.0,
+      "skin_mask": ["5", 0]
+    },
+    "class_type": "SkinLuminanceAdjust",
+    "_meta": {
+      "title": "Batch Skin Luminance Adjust"
+    }
+  },
+  "9": {
+    "inputs": {
+      "images": ["8", 0],
+      "filename_prefix": "EricColorCorrection/two_image_batch"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Corrected Batch"
+    }
+  }
+}

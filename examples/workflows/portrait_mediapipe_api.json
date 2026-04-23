@@ -1,0 +1,103 @@
+{
+  "1": {
+    "inputs": {
+      "image": "portrait_input.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Portrait"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": ["1", 0],
+      "exclude_eyes": true,
+      "exclude_lips": true,
+      "exclude_eyebrows": true,
+      "person_segmentation": true,
+      "feathering": 5
+    },
+    "class_type": "MediaPipeSkinMask",
+    "_meta": {
+      "title": "MediaPipe Skin Mask"
+    }
+  },
+  "3": {
+    "inputs": {
+      "image": ["1", 0],
+      "method": "skin_guided",
+      "strength": 1.0,
+      "white_patch_percentile": 99.0,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "ColorCastRemover",
+    "_meta": {
+      "title": "Color Cast Remover"
+    }
+  },
+  "4": {
+    "inputs": {
+      "image": ["3", 0],
+      "hue_strength": 0.85,
+      "sat_adjust": 1.0,
+      "detection_mode": "combined",
+      "skin_threshold": 0.1,
+      "feather": 8.0,
+      "apply_globally": false,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "SkinToneCorrector",
+    "_meta": {
+      "title": "Skin Tone Corrector"
+    }
+  },
+  "5": {
+    "inputs": {
+      "image": ["4", 0],
+      "mode": "manual_offset",
+      "detection_mode": "combined",
+      "target_ire": 70.0,
+      "manual_offset": 0.04,
+      "strength": 0.4,
+      "skin_threshold": 0.1,
+      "feather": 8.0,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "SkinLuminanceAdjust",
+    "_meta": {
+      "title": "Skin Luminance Adjust"
+    }
+  },
+  "6": {
+    "inputs": {
+      "image": ["5", 0],
+      "scope_size": 512,
+      "show_skin_line": true,
+      "show_centroid": true,
+      "skin_mask": ["2", 0]
+    },
+    "class_type": "ColorCorrectionAnalyzer",
+    "_meta": {
+      "title": "Analyzer"
+    }
+  },
+  "7": {
+    "inputs": {
+      "images": ["6", 0]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Scope"
+    }
+  },
+  "8": {
+    "inputs": {
+      "images": ["5", 0],
+      "filename_prefix": "EricColorCorrection/portrait_mediapipe"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Corrected Portrait"
+    }
+  }
+}

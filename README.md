@@ -3,6 +3,7 @@
 Professional color correction, skin masking, and batch utility nodes for ComfyUI.
 
 This custom node pack focuses on practical skin-tone workflows:
+
 - Analyze skin line angle and luminance against targets.
 - Remove color cast with skin-guided white balance.
 - Correct skin hue and luminance selectively.
@@ -19,16 +20,19 @@ This custom node pack focuses on practical skin-tone workflows:
 ## Included Nodes
 
 ### Analysis and Correction
+
 - ColorCorrectionAnalyzer
 - ColorCastRemover
 - SkinToneCorrector
 - SkinLuminanceAdjust
 
 ### Batch Tools
+
 - MaskBatchPropagate
 - ApplySavedCorrection
 
 ### Masking
+
 - FaceParsingSkinMask
 - HumanParsingSkinMask
 - MediaPipeSkinMask
@@ -36,6 +40,7 @@ This custom node pack focuses on practical skin-tone workflows:
 ## Requirements
 
 Core runtime requirements:
+
 - torch
 - numpy
 - opencv-python
@@ -47,17 +52,20 @@ See requirements.txt for baseline dependencies and pyproject.toml for packaging 
 ## Installation
 
 ### Option 1: ComfyUI Manager
+
 1. Open ComfyUI Manager.
 2. Search for this node pack.
 3. Install and restart ComfyUI.
 
 ### Option 2: Manual Install
+
 1. Clone this repository into your ComfyUI custom_nodes directory.
 2. Install dependencies:
    - pip install -r requirements.txt
 3. Restart ComfyUI.
 
 Example custom_nodes path:
+
 - ComfyUI/custom_nodes/Eric_Color_Correction
 
 ## Quick Workflow Pattern
@@ -73,17 +81,55 @@ Example custom_nodes path:
 6. Re-check with ColorCorrectionAnalyzer.
 7. For batch pipelines, reuse values with ApplySavedCorrection.
 
+## Example Workflows
+
+Example workflow templates are included in the `examples` folder.
+
+### Workflow Overview
+
+Example ComfyUI graph:
+
+![Example workflow](examples/workflows/workflow.png)
+
+### Example Results and Tool Views
+
+Color cast removal example:
+
+![Color cast removal example](examples/color_cast_removal.png)
+
+Skin tone adjustment examples:
+
+![Skin tone adjustments](examples/Skin_tone_adjustments.png)
+
+Face parsing and skin parsing comparison:
+
+![Face parsing and skin parsing](examples/Face_Parsing_and_skin_parsing.png)
+
+Vectorscope information example:
+
+![Vectorscope info](examples/Vectorscope_info.png)
+
+- `examples/workflows/portrait_face_parsing_api.json`
+- `examples/workflows/portrait_mediapipe_api.json`
+- `examples/workflows/two_image_batch_mask_propagation_api.json`
+- `examples/workflows/reference_transfer_saved_correction_api.json`
+
+See `examples/README.md` for usage notes and placeholder filenames.
+
 ## Troubleshooting
 
 ### Missing model or import errors
+
 - Confirm required dependencies are installed.
 - Restart ComfyUI after dependency changes.
 
 ### Slow first run
+
 - Some parsing nodes load models on first execution.
 - Subsequent runs are typically faster due to model caching.
 
 ### CUDA memory issues
+
 - Reduce batch sizes.
 - Use lower-resolution previews for correction tuning.
 
@@ -103,6 +149,7 @@ Example custom_nodes path:
 ## License
 
 This project uses a dual-license model.
+
 - Non-commercial use: Modified CC BY-NC 4.0 with additional attribution requirements.
 - Commercial use: Requires a separate commercial license.
 
@@ -110,5 +157,5 @@ See LICENSE for full terms and LICENSE-DEPENDENCIES.md for third-party license n
 
 ## Contact
 
-- eric@historic.camera
-- eric@rollei.us
+- <eric@historic.camera>
+- <eric@rollei.us>
