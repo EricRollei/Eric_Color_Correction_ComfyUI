@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eric-color-correction"
+version = "0.1.0"
+description = "Professional color correction and skin masking nodes for ComfyUI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Eric Hiss", email = "eric@historic.camera" },
+  { name = "Eric Hiss", email = "eric@rollei.us" }
+]
+maintainers = [
+  { name = "Eric Hiss", email = "eric@historic.camera" },
+  { name = "Eric Hiss", email = "eric@rollei.us" }
+]
+keywords = [
+  "comfyui",
+  "custom-nodes",
+  "color-correction",
+  "skin-tone",
+  "white-balance",
+  "image-processing"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "License :: Other/Proprietary License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Scientific/Engineering :: Image Processing"
+]
+dependencies = [
+  "torch",
+  "numpy",
+  "opencv-python",
+  "mediapipe",
+  "transformers"
+]
+
+[project.urls]
+Homepage = "https://github.com/EricRollei/Eric_Color_Correction_ComfyUI"
+Repository = "https://github.com/EricRollei/Eric_Color_Correction_ComfyUI"
+Issues = "https://github.com/EricRollei/Eric_Color_Correction_ComfyUI/issues"
+
+[tool.comfy]
+publisher_id = "ericrollei"
+name = "Eric Color Correction"
+display_name = "Eric Color Correction"
+description = "ComfyUI nodes for color cast removal, skin tone correction, luminance adjustment, and skin masking"

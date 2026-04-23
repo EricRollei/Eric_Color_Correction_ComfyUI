@@ -1,0 +1,12 @@
+# Enforce consistent text normalization
+* text=auto eol=lf
+
+# Keep images and model files binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.onnx binary
+*.pt binary
+*.pth binary
+*.safetensors binary
